@@ -1,137 +1,335 @@
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { brand } from '../data/brand'
-import { collectionNote, collections } from '../data/collections'
-import { products } from '../data/products'
-import ImageCanvas from '../components/ImageCanvas'
+import { useCatalog } from '../context/CatalogContext'
+import { collectionNote } from '../data/collections'
+import { generatedImages } from '../data/generatedImages'
+import { mediaNote, videoClips } from '../data/videos'
+import HeroCampaign from '../components/HeroCampaign'
+import FeaturedCarousel from '../components/FeaturedCarousel'
 import ImageAsset from '../components/ImageAsset'
-import ProductCard from '../components/ProductCard'
 import InstagramMark from '../components/InstagramMark'
 import VideoGallery from '../components/VideoGallery'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import EnquiryForm from '../components/EnquiryForm'
 import PageMeta from '../components/PageMeta'
-import { videoClips, mediaNote } from '../data/videos'
 
-function CollectionCard({ collection, index }) {
-  return (
-    <Link to={`/collections/${collection.slug}`} className={`collection-card collection-card--${index + 1}`}>
-      {collection.image ? <ImageAsset src={collection.image} alt={collection.imageAlt} width={720} height={1280} /> : <ImageCanvas variant={collection.variant} number={collection.number} label="Illustrative collection artwork · photography pending" />}
-      <div className="collection-card__bottom"><div><span className="eyebrow">Illustrative grouping · {collection.number}</span><h3>{collection.title}</h3></div><span className="collection-card__arrow"><ArrowUpRight size={17} /></span></div>
-    </Link>
-  )
-}
+const occasionRoutes = [
+  {
+    number: '01',
+    title: 'Wedding Ceremony',
+    description: 'Statement bridal silhouettes imagined for the vows and central celebration.',
+    to: '/collections/bridal-lehengas',
+    cta: 'Bridal Lehengas',
+  },
+  {
+    number: '02',
+    title: 'Pre-Wedding & Rituals',
+    description: 'Ivory and champagne ensembles composed for daylight ceremonies and intimate moments.',
+    to: '/collections/wedding-couture',
+    cta: 'Wedding Couture',
+  },
+  {
+    number: '03',
+    title: 'Evening Reception',
+    description: 'Blush, rose-gold, and luminous evening edits suited for twilight celebrations.',
+    to: '/collections/reception-edits',
+    cta: 'Reception Edits',
+  },
+  {
+    number: '04',
+    title: 'Celebration & Drape',
+    description: 'Handwoven-inspired sarees and festive occasion wear for family and guests.',
+    to: '/collections/sarees-occasion-wear',
+    cta: 'Occasion Wear',
+  },
+]
 
 export default function HomePage() {
+  const { brand, collections, products } = useCatalog()
+  const bridalImg = generatedImages['bridal-edit-ivory']
+  const craftImg = generatedImages['story-zardozi-macro']
+  const brandImg = generatedImages['editorial-world-drape']
+
   return (
     <>
-      <PageMeta title="Home" description="An independent digital concept for Prem Lehanga Studio. Explore illustrative bridal and occasion wear groupings and connect with the studio on Instagram." />
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__copy">
-          <p className="eyebrow hero__eyebrow"><span className="gold-dot" /> A world of celebration</p>
-          <p className="hero__index">PREM LEHANGA STUDIO <span>·</span> 01 / 04</p>
-          <h1 id="hero-title">Where every bride<br /><em>begins her story.</em></h1>
-          <p className="hero__description">An intimate world of bridal elegance, thoughtfully imagined for life’s most unforgettable moments.</p>
-          <div className="hero__actions">
-            <Link className="button button--gold" to="/collections">Explore the collections <ArrowUpRight size={15} /></Link>
-            <Link className="button button--text-light" to="/contact">Book a private viewing <ArrowRight size={15} /></Link>
+      <PageMeta
+        title="Home"
+        description="An independent digital concept for Prem Lehanga Studio. Explore illustrative bridal and occasion wear groupings and connect with the studio on Instagram."
+      />
+
+      {/* 01. Cinematic Luxury Hero (Phase 05) */}
+      <HeroCampaign />
+
+      {/* 02. Collection Discovery */}
+      <section className="home-section home-section--ivory" id="world">
+        <div className="home-section__inner">
+          <div className="home-head">
+            <SectionHeading
+              eyebrow="The collection edit"
+              title={<>An invitation<br /><em>to celebrate.</em></>}
+              copy="Four illustrative groupings guiding discovery across bridal, wedding, reception, and occasion dressing."
+            />
+            <Link className="text-link" to="/collections">
+              View all collections <ArrowUpRight size={15} />
+            </Link>
           </div>
-          <div className="hero__bottom-note"><span className="hero__line" /><span>USER-SUPPLIED STUDIO PORTRAIT</span></div>
-        </div>
-        <Reveal className="hero__visual" delay={0.12}>
-          <ImageAsset className="hero-photo" src="/assets/hero/prem-studio-pair.jpg" alt="Two models in richly embroidered teal and red occasion outfits, posed against an arched studio backdrop." width={1150} height={1536} loading="eager" fetchPriority="high" />
-          <div className="hero__visual-frame" aria-hidden="true" />
-          <span className="hero__side-note">A PORTRAIT FROM THE SUPPLIED STUDIO MEDIA</span>
-        </Reveal>
-        <a href="#world" className="scroll-cue"><span>Scroll to discover</span><ArrowDown size={15} /></a>
-      </section>
-
-      <section className="world-section section-pad" id="world">
-        <div className="world-section__art">
-          <Reveal className="world-section__main-art"><ImageAsset src="/assets/video/prem-reel-03-poster.jpg" alt="Close view of embroidery on an ivory outfit, still from a supplied studio video." width={720} height={1280} /></Reveal>
-          <div className="world-section__art-note"><span>THE WORLD OF PREM</span><span>A SUPPLIED STUDIO IMAGE</span></div>
-          <div className="world-section__stamp" aria-hidden="true"><span>PREM</span><small>LEHANGA<br />STUDIO</small></div>
-        </div>
-        <Reveal className="world-section__copy">
-          <p className="eyebrow"><span className="gold-dot" /> The world of Prem</p>
-          <h2>Crafted for moments<br />that <em>last forever.</em></h2>
-          <p className="world-section__lead">The most meaningful occasions ask for a feeling all their own.</p>
-          <p>Prem Lehanga Studio is imagined here as a considered destination for bridal and celebratory Indian fashion — a place to pause, explore and find a look that feels true to the moment.</p>
-          <Link className="text-link" to="/our-story">Explore our story <ArrowUpRight size={15} /></Link>
-          <span className="world-section__ornament" aria-hidden="true">✳</span>
-        </Reveal>
-      </section>
-
-      <section className="collections-section section-pad section-paper">
-        <div className="section-topline"><span className="eyebrow">The collection edit</span><Link className="text-link" to="/collections">View all collections <ArrowUpRight size={15} /></Link></div>
-        <SectionHeading eyebrow="A study in occasion" title={<>An invitation<br /><em>to celebrate.</em></>} copy="Illustrative groupings for the Prem Lehanga Studio preview. Final categories await studio confirmation." number="01 / 04" />
-        <div className="collection-mosaic">{collections.map((collection, index) => <CollectionCard key={collection.slug} collection={collection} index={index} />)}</div>
-        <p className="editorial-note">{collectionNote}</p>
-      </section>
-
-      <section className="bridal-edit section-pad-dark">
-        <Reveal className="bridal-edit__image"><ImageAsset src="/assets/video/prem-reel-04-poster.jpg" alt="A model wearing a detailed rose and gold outfit, still from a supplied studio video." width={720} height={1280} /><span className="bridal-edit__frame" aria-hidden="true" /></Reveal>
-        <div className="bridal-edit__copy">
-          <p className="eyebrow"><span className="gold-dot" /> The bridal edit</p>
-          <h2>For the bride<br />who dreams<br /><em>in grandeur.</em></h2>
-          <p>A first look deserves a little room to become a feeling. Discover a considered edit for the day that will always be yours.</p>
-          <Link className="button button--outline-light" to="/collections/bridal-lehengas">Discover bridal couture <ArrowUpRight size={15} /></Link>
-          <span className="bridal-edit__footnote">SUPPLIED REEL FRAME · PRODUCT DETAILS UNCONFIRMED</span>
+          <div className="home-collections-grid">
+            {collections.map((collection) => (
+              <Link
+                key={collection.slug}
+                to={`/collections/${collection.slug}`}
+                className="home-collection-card"
+              >
+                <div className="home-collection-card__media">
+                  <ImageAsset
+                    src={collection.image}
+                    alt={collection.imageAlt}
+                    width={collection.width || 864}
+                    height={collection.height || 1152}
+                    sizes="(max-width: 480px) 92vw, (max-width: 1024px) 46vw, 23vw"
+                    avifSrcSet={collection.avifSrcSet}
+                    webpSrcSet={collection.webpSrcSet}
+                    jpgSrcSet={collection.jpgSrcSet}
+                  />
+                </div>
+                <div className="home-collection-card__body">
+                  <div>
+                    <span className="eyebrow">Edit · {collection.number}</span>
+                    <h3>{collection.title}</h3>
+                    <small>{collection.short}</small>
+                  </div>
+                  <span className="home-collection-card__arrow" aria-hidden="true">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="editorial-note">{collectionNote}</p>
         </div>
       </section>
 
-      <section className="featured-section section-pad">
-        <div className="section-topline"><span className="eyebrow">The studio selection</span><span className="section-heading__number">04 ILLUSTRATIVE LOOKS</span></div>
-        <SectionHeading eyebrow="Featured creations" title={<>A glimpse of what<br /><em>could be.</em></>} copy="Images are frames from videos supplied for this concept. Titles and collection placements are descriptive, not confirmed studio listings." />
-        <div className="product-grid">{products.map((product, index) => <ProductCard key={product.slug} product={product} index={index} />)}</div>
-        <div className="center-action"><Link className="button button--outline-dark" to="/collections">Explore the full edit <ArrowRight size={15} /></Link></div>
-      </section>
-
-      <section className="story-interlude">
-        <div className="story-interlude__text">
-          <p className="eyebrow"><span className="gold-dot" /> A note on the details</p>
-          <h2>Every detail<br />tells <em>a story.</em></h2>
-          <p>From the first impression to the last glance in the mirror, occasion dressing is a language of its own. This preview leaves space for the studio’s true pieces and their stories to take centre stage.</p>
-          <Link className="text-link" to="/our-story">Read the studio story <ArrowUpRight size={15} /></Link>
+      {/* 03. Featured Creations — Balanced Carousel (Eliminates 4+1 orphan row) */}
+      <section className="home-section home-section--parchment featured-section">
+        <div className="home-section__inner">
+          <div className="home-head">
+            <SectionHeading
+              eyebrow="Featured creations"
+              title={<>A glimpse of what<br /><em>could be.</em></>}
+              copy="Editorial concept previews paired with supplied studio stills. Titles and placements await studio confirmation."
+            />
+            <div className="home-head__meta">
+              <span className="section-heading__number">
+                {String(products.length).padStart(2, '0')} ILLUSTRATIVE {products.length === 1 ? 'LOOK' : 'LOOKS'}
+              </span>
+              <Link className="text-link" to="/collections">
+                Explore the full edit <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+          <FeaturedCarousel products={products} />
+          <div className="featured-footer-cta">
+            <Link className="button button--outline-dark" to="/collections">
+              Browse all collections <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
-        <Reveal className="story-interlude__art"><ImageAsset src="/assets/video/prem-reel-03-poster.jpg" alt="A close view of embellished embroidery and draping from a supplied studio video." width={720} height={1280} /><span className="story-interlude__vertical">DETAIL · TEXTURE · OCCASION</span></Reveal>
-        <span className="story-interlude__quote">“A moment,<br />made your own.”</span>
       </section>
 
-      <section className="lookbook-section section-pad section-paper">
-        <div className="lookbook-section__head">
-          <SectionHeading eyebrow="The Prem edit" title={<>The collection,<br /><em>in motion.</em></>} copy="A selection of supplied studio videos, ready to explore at your pace." />
-          <Link className="text-link" to="/lookbook">Enter the lookbook <ArrowUpRight size={15} /></Link>
+      {/* 04. Signature Bridal Editorial */}
+      <section className="home-section home-section--wine">
+        <div className="home-section__inner home-editorial">
+          <Reveal className="home-editorial__media">
+            <ImageAsset
+              src={bridalImg.src}
+              alt="Editorial concept portrait of a bride in an ivory and antique champagne embroidered raw-silk lehenga against a sunlit plaster backdrop."
+              width={bridalImg.width}
+              height={bridalImg.height}
+              sizes="(max-width: 760px) 90vw, 490px"
+              avifSrcSet={bridalImg.avifSrcSet}
+              webpSrcSet={bridalImg.webpSrcSet}
+              jpgSrcSet={bridalImg.jpgSrcSet}
+            />
+            <span className="home-editorial__frame" aria-hidden="true" />
+          </Reveal>
+          <div className="home-editorial__copy">
+            <p className="eyebrow"><span className="gold-dot" /> The bridal edit</p>
+            <h2>For the bride<br />who dreams<br /><em>in grandeur.</em></h2>
+            <p>
+              A wedding ensemble calls for proportion, stillness, and presence. Explore our illustrative bridal edit as a starting point for discovering silhouettes with the studio.
+            </p>
+            <Link className="button button--outline-light" to="/collections/bridal-lehengas">
+              Discover bridal couture <ArrowUpRight size={15} />
+            </Link>
+            <p className="home-editorial__disclosure">
+              Editorial concept visual · details confirmed by studio
+            </p>
+          </div>
         </div>
-        <VideoGallery clips={[videoClips[0], videoClips[3], videoClips[4]]} className="video-gallery--preview" />
-        <p className="editorial-note">{mediaNote} Playback begins only when selected; the page never autoplays or preloads the full clips.</p>
       </section>
 
-      <section className="viewing-section section-pad-dark" id="appointment">
-        <div className="viewing-section__intro">
-          <p className="eyebrow"><span className="gold-dot" /> A private viewing</p>
-          <h2>Your dream<br />ensemble <em>awaits.</em></h2>
-          <p>Discover a look that feels uniquely yours. Connect with the studio to explore the collection and plan a visit.</p>
-          <div className="viewing-section__contact"><InstagramMark size={16} /><span>For confirmed studio details, speak directly with the team.</span></div>
+      {/* 05. Explore by Occasion (Editorial Typographic Ledger) */}
+      <section className="home-section home-section--white">
+        <div className="home-section__inner">
+          <div className="home-head">
+            <SectionHeading
+              eyebrow="Explore by occasion"
+              title={<>Dressing for<br /><em>every moment.</em></>}
+              copy="Navigate directly to each illustrative collection grouping matching your celebration."
+            />
+          </div>
+          <div className="occasion-ledger">
+            {occasionRoutes.map((item) => (
+              <Link key={item.to} to={item.to} className="occasion-row">
+                <span className="occasion-row__num">{item.number}</span>
+                <h3 className="occasion-row__title">{item.title}</h3>
+                <p className="occasion-row__desc">{item.description}</p>
+                <span className="occasion-row__action">
+                  {item.cta} <ArrowUpRight size={15} />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
-        <div className="viewing-section__form"><EnquiryForm compact /></div>
       </section>
 
-      <section className="instagram-section section-pad">
-        <div className="instagram-section__mark"><InstagramMark size={25} strokeWidth={1.15} /></div>
-        <p className="eyebrow">The Instagram journal</p>
-        <h2>Follow the <em>elegance.</em></h2>
-        <p className="instagram-section__handle">{brand.instagramHandle}</p>
-        <p className="instagram-section__copy">Visit the studio’s own journal for original campaign imagery, collection details and the latest view from Prem Lehanga Studio.</p>
-        <a className="button button--outline-dark" href={brand.instagramUrl} target="_blank" rel="noreferrer">View on Instagram <ArrowUpRight size={15} /></a>
-        <div className="instagram-section__disclaimer"><span className="eyebrow">No feed preview shown</span><span>Original posts remain on the studio’s Instagram profile.</span></div>
+      {/* 06. Craftsmanship & Detail (Aesthetic focus, zero fabricated manufacturing claims) */}
+      <section className="home-section home-section--ivory">
+        <div className="home-section__inner home-craft">
+          <Reveal className="home-craft__copy">
+            <p className="eyebrow"><span className="gold-dot" /> Texture & detail</p>
+            <h2>Every surface<br />holds <em>a mood.</em></h2>
+            <p>
+              From dense metallic borders to translucent organza drapes, Indian occasion wear communicates up close. This concept leaves space for Prem Lehanga Studio’s verified garment photography and fabric specifications to shine.
+            </p>
+            <ul className="craft-pillars">
+              <li><strong>Surface Aesthetic</strong><span>Rich textile folds & tonal contrast</span></li>
+              <li><strong>Silhouette & Drape</strong><span>Balanced framing from blouse to hem</span></li>
+              <li><strong>Verified Details</strong><span>Confirmed directly with the studio</span></li>
+            </ul>
+            <Link className="text-link" to="/our-story">
+              Explore our story <ArrowUpRight size={15} />
+            </Link>
+          </Reveal>
+          <Reveal className="home-craft__media" delay={0.08}>
+            <ImageAsset
+              src={craftImg.src}
+              alt="Macro editorial concept detail of deep burgundy raw silk with antique champagne-gold zardozi, dabka, and ivory seed pearls."
+              width={craftImg.width}
+              height={craftImg.height}
+              sizes="(max-width: 760px) 90vw, 490px"
+              avifSrcSet={craftImg.avifSrcSet}
+              webpSrcSet={craftImg.webpSrcSet}
+              jpgSrcSet={craftImg.jpgSrcSet}
+            />
+            <span className="home-craft__caption">Editorial concept macro · not verified studio work</span>
+          </Reveal>
+        </div>
       </section>
 
-      <section className="visit-section section-paper">
-        <div className="visit-section__index" aria-hidden="true"><span>10</span><i /></div>
-        <div><p className="eyebrow">A visit, by invitation</p><h2>Come closer<br />to the <em>occasion.</em></h2></div>
-        <div className="visit-section__right"><p>{brand.studioVisitCopy} Location and appointment details are not verified for this preview.</p><Link className="text-link" to="/contact">Contact the studio <ArrowUpRight size={15} /></Link></div>
+      {/* 07. Curated Lookbook Preview (Real supplied reels, user-initiated playback) */}
+      <section className="home-section home-section--parchment lookbook-section">
+        <div className="home-section__inner">
+          <div className="home-head">
+            <SectionHeading
+              eyebrow="The Prem edit"
+              title={<>The collection,<br /><em>in motion.</em></>}
+              copy="Selected studio clips ready to play at your pace — never autoplayed or preloaded."
+            />
+            <Link className="text-link" to="/lookbook">
+              Enter the lookbook <ArrowUpRight size={15} />
+            </Link>
+          </div>
+          <VideoGallery clips={[videoClips[0], videoClips[3], videoClips[4]]} className="video-gallery--preview" />
+          <p className="editorial-note">{mediaNote}</p>
+        </div>
+      </section>
+
+      {/* 08. Personal Viewing Experience */}
+      <section className="home-section home-section--burgundy" id="appointment">
+        <div className="home-section__inner home-viewing">
+          <div className="home-viewing__intro">
+            <p className="eyebrow"><span className="gold-dot" /> Private viewing</p>
+            <h2>Your dream<br />ensemble <em>awaits.</em></h2>
+            <p>
+              Submit a private viewing request saved securely with status <strong>Pending</strong>. No slot is confirmed until the studio reviews and replies directly.
+            </p>
+            <ol className="viewing-steps">
+              <li><span>01</span>Share your preferred date, occasion, and details</li>
+              <li><span>02</span>Receive a unique booking reference and lookup token</li>
+              <li><span>03</span>The studio confirms final timing via {brand.instagramHandle}</li>
+            </ol>
+          </div>
+          <div className="home-viewing__panel">
+            <EnquiryForm compact />
+          </div>
+        </div>
+      </section>
+
+      {/* 09. Brand Introduction */}
+      <section className="home-section home-section--white">
+        <div className="home-section__inner home-brand">
+          <Reveal className="home-brand__media">
+            <ImageAsset
+              src={brandImg.src}
+              alt="Editorial concept portrait of a South Asian model in a deep rose-mauve embroidered silk lehenga inside a sunlit heritage corridor."
+              width={brandImg.width}
+              height={brandImg.height}
+              sizes="(max-width: 760px) 90vw, 440px"
+              avifSrcSet={brandImg.avifSrcSet}
+              webpSrcSet={brandImg.webpSrcSet}
+              jpgSrcSet={brandImg.jpgSrcSet}
+            />
+          </Reveal>
+          <div className="home-brand__copy">
+            <p className="eyebrow"><span className="gold-dot" /> The world of Prem</p>
+            <h2>Crafted for moments<br />that <em>last forever.</em></h2>
+            <p className="home-brand__lead">
+              The most meaningful occasions ask for a feeling all their own.
+            </p>
+            <p>
+              Prem Lehanga Studio is presented here as a considered digital concept for bridal and celebratory Indian fashion. Verified brand history, artisans, and studio specifics will be introduced here once confirmed directly by the studio.
+            </p>
+            <Link className="button button--outline-dark" to="/our-story">
+              Read our story <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Studio Journal & Contact */}
+      <section className="home-section home-section--ivory">
+        <div className="home-section__inner home-connect">
+          <div className="connect-panel">
+            <span className="connect-panel__icon" aria-hidden="true">
+              <InstagramMark size={22} strokeWidth={1.3} />
+            </span>
+            <p className="eyebrow">The Instagram journal</p>
+            <h3>Follow the <em>elegance.</em></h3>
+            <span className="connect-panel__handle">{brand.instagramHandle}</span>
+            <p>
+              Visit the studio’s own profile for official posts, campaign updates, and direct messaging. No unverified feed is scraped or embedded here.
+            </p>
+            <a className="button button--outline-dark" href={brand.instagramUrl} target="_blank" rel="noreferrer">
+              View on Instagram <ArrowUpRight size={15} />
+            </a>
+          </div>
+
+          <div className="connect-panel">
+            <span className="connect-panel__icon" aria-hidden="true">
+              <MapPin size={22} strokeWidth={1.3} />
+            </span>
+            <p className="eyebrow">Visit by arrangement</p>
+            <h3>Come closer to <em>the occasion.</em></h3>
+            <p>
+              {brand.studioVisitCopy} Exact location, opening hours, and appointment availability remain unverified in this preview and should be confirmed directly with the studio.
+            </p>
+            <Link className="button button--burgundy" to="/contact">
+              Contact the studio <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </div>
       </section>
     </>
   )

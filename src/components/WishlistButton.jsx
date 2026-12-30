@@ -8,7 +8,7 @@ export default function WishlistButton({ slug, title, className = '' }) {
     <button
       type="button"
       className={`wishlist-button ${className}`}
-      onClick={() => wishlist.toggle(slug)}
+      onClick={() => wishlist.toggle(slug, title)}
       aria-label={saved ? `Remove ${title} from wishlist` : `Save ${title} to wishlist`}
       aria-pressed={saved}
       title={saved ? 'Remove from wishlist' : 'Save to wishlist'}

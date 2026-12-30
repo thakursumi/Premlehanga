@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowDown, ArrowUpRight, Heart, Menu, Search, X } from 'lucide-react'
-import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { brand } from '../data/brand'
+import { ArrowDown, ArrowUpRight, ChevronDown, Heart, Menu, Search } from 'lucide-react'
+import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
+import { useCatalog } from '../context/CatalogContext'
+import { mainNavItems, NON_BRIDAL_COLLECTION_SLUGS } from '../data/navigation'
 import { useWishlist } from '../context/WishlistContext'
+import { getPageTransitionProps } from '../lib/motion'
 import HomePage from '../pages/HomePage'
 import CollectionsPage from '../pages/CollectionsPage'
 import ProductPage from '../pages/ProductPage'
@@ -11,17 +13,37 @@ import LookbookPage from '../pages/LookbookPage'
 import StoryPage from '../pages/StoryPage'
 import ContactPage from '../pages/ContactPage'
 import WishlistPage from '../pages/WishlistPage'
+import FaqPage from '../pages/FaqPage'
+import PolicyPage from '../pages/PolicyPage'
 import NotFoundPage from '../pages/NotFoundPage'
+import AnnouncementBar from './header/AnnouncementBar'
+import CollectionsMegaMenu from './header/CollectionsMegaMenu'
+import SearchOverlay from './header/SearchOverlay'
+import MobileNavDrawer from './header/MobileNavDrawer'
+import QuickViewDialog from './QuickViewDialog'
+import WishlistToast from './WishlistToast'
 import InstagramMark from './InstagramMark'
 
-const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'Collections', to: '/collections' },
-  { label: 'Bridal Couture', to: '/collections/bridal-lehengas' },
-  { label: 'Our Story', to: '/our-story' },
-  { label: 'Lookbook', to: '/lookbook' },
-  { label: 'Visit Studio', to: '/contact' },
-]
+const AdminApp = lazy(() => import('../admin/AdminApp'))
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+  const navType = useNavigationType()
+
+  useEffect(() => {
+    if (navType === 'POP') return
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash, navType])
+
+  return null
+}
 
 function IntroScreen() {
   const reduce = useReducedMotion()
@@ -44,7 +66,7 @@ function IntroScreen() {
       {visible && (
         <motion.div className="intro-screen" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.42, ease: 'easeInOut' }} aria-hidden="true">
           <motion.span className="intro-screen__rule" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.3 }} />
-          <motion.img className="intro-screen__logo" src="/assets/brand/prem-logo.svg" alt="" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3, delay: 0.08 }} />
+          <motion.img className="intro-screen__logo" src="/assets/brand/prem-logo.svg" alt="" />
           <small>PREM LEHANGA STUDIO</small>
         </motion.div>
       )}
@@ -53,14 +75,46 @@ function IntroScreen() {
 }
 
 function Header() {
+  const { brand } = useCatalog()
   const location = useLocation()
-  const navigate = useNavigate()
   const wishlist = useWishlist()
+  const headerRef = useRef(null)
+  const searchBtnRef = useRef(null)
+  const menuBtnRef = useRef(null)
+  const megaTriggerRef = useRef(null)
+  const closeTimerRef = useRef(null)
+
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  const [searchError, setSearchError] = useState('')
+  const [megaOpen, setMegaOpen] = useState(false)
+
+  const isCollectionsActive = location.pathname === '/collections'
+    || NON_BRIDAL_COLLECTION_SLUGS.some((slug) => location.pathname === `/collections/${slug}`)
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+  }, [])
+
+  const openMega = useCallback(() => {
+    clearCloseTimer()
+    setMegaOpen(true)
+  }, [clearCloseTimer])
+
+  const scheduleCloseMega = useCallback(() => {
+    clearCloseTimer()
+    closeTimerRef.current = window.setTimeout(() => setMegaOpen(false), 140)
+  }, [clearCloseTimer])
+
+  const closeMega = useCallback(() => {
+    clearCloseTimer()
+    setMegaOpen(false)
+  }, [clearCloseTimer])
+
+  useEffect(() => () => clearCloseTimer(), [clearCloseTimer])
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 20)
@@ -72,90 +126,232 @@ function Header() {
   useEffect(() => {
     setMobileOpen(false)
     setSearchOpen(false)
-    setSearchError('')
+    setMegaOpen(false)
   }, [location.pathname, location.search])
 
   useEffect(() => {
+    if (!megaOpen) return undefined
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') { setMobileOpen(false); setSearchOpen(false) }
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        closeMega()
+        megaTriggerRef.current?.focus()
+      }
+    }
+    const onPointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        closeMega()
+      }
     }
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [])
-
-  function submitSearch(event) {
-    event.preventDefault()
-    const value = query.trim()
-    if (!value) {
-      setSearchError('Enter a word or collection to search.')
-      return
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
     }
-    navigate(`/collections?search=${encodeURIComponent(value)}`)
-  }
+  }, [megaOpen, closeMega])
 
-  const desktopNav = useMemo(() => navItems.map((item) => (
-    <NavLink key={item.to} to={item.to} end={item.to === '/' || item.to === '/collections'} className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>{item.label}</NavLink>
-  )), [])
+  const closeSearch = useCallback(() => setSearchOpen(false), [])
+  const closeMobile = useCallback(() => setMobileOpen(false), [])
 
   return (
     <>
-      <div className="concept-ribbon"><span>AN INDEPENDENT WEBSITE CONCEPT</span><i /><span>OFFICIAL IMAGERY AWAITS CONFIRMATION</span></div>
-      <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
+      <AnnouncementBar />
+      <header ref={headerRef} className={`site-header${scrolled ? ' site-header--scrolled' : ''}${megaOpen ? ' site-header--menu-open' : ''}`}>
         <div className="site-header__inner">
-          <button className="icon-button mobile-menu-toggle" type="button" onClick={() => setMobileOpen((value) => !value)} aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileOpen} aria-controls="mobile-navigation">{mobileOpen ? <X /> : <Menu />}</button>
+          <button
+            ref={menuBtnRef}
+            className="icon-button mobile-menu-toggle"
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+          >
+            <Menu />
+          </button>
+
           <Link className="wordmark" to="/" aria-label="Prem Lehanga Studio home">
             <img src="/assets/brand/prem-logo.svg" alt="" />
             <span className="wordmark__text"><span>PREM</span><small>LEHANGA STUDIO</small></span>
           </Link>
-          <nav className="desktop-navigation" aria-label="Main navigation">{desktopNav}</nav>
+
+          <nav className="desktop-navigation" aria-label="Main navigation">
+            {mainNavItems.map((item) => {
+              if (item.megaMenu) {
+                return (
+                  <div
+                    key={item.to}
+                    className={`nav-dropdown${megaOpen ? ' is-open' : ''}`}
+                    onPointerEnter={openMega}
+                    onPointerLeave={scheduleCloseMega}
+                  >
+                    <NavLink
+                      to={item.to}
+                      end
+                      className={`nav-link${isCollectionsActive ? ' is-active' : ''}`}
+                      onKeyDown={(event) => {
+                        if (event.key === 'ArrowDown') {
+                          event.preventDefault()
+                          openMega()
+                        }
+                      }}
+                    >
+                      {item.label}
+                    </NavLink>
+                    <button
+                      ref={megaTriggerRef}
+                      type="button"
+                      className={`nav-dropdown__toggle${isCollectionsActive ? ' is-active' : ''}`}
+                      aria-label={megaOpen ? 'Close collections menu' : 'Open collections menu'}
+                      aria-expanded={megaOpen}
+                      aria-controls="collections-mega-menu"
+                      onClick={() => (megaOpen ? closeMega() : openMega())}
+                    >
+                      <ChevronDown size={14} className={megaOpen ? 'is-rotated' : ''} />
+                    </button>
+                  </div>
+                )
+              }
+
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
+                >
+                  {item.label}
+                </NavLink>
+              )
+            })}
+          </nav>
+
           <div className="header-actions">
-            <button className="icon-button header-search-toggle" type="button" onClick={() => setSearchOpen((value) => !value)} aria-label={searchOpen ? 'Close search' : 'Open collection search'} aria-expanded={searchOpen}><Search /></button>
-            <Link className="icon-button header-wishlist" to="/wishlist" aria-label={`Wishlist, ${wishlist.count} saved ${wishlist.count === 1 ? 'item' : 'items'}`}><Heart /><span className="wishlist-count">{wishlist.count}</span></Link>
-            <a className="header-instagram icon-button" href={brand.instagramUrl} target="_blank" rel="noreferrer" aria-label="Visit Prem Lehanga Studio on Instagram"><InstagramMark /></a>
-            <Link className="header-appointment" to="/contact">Private viewing <ArrowUpRight size={14} /></Link>
+            <button
+              ref={searchBtnRef}
+              className="icon-button header-search-toggle"
+              type="button"
+              onClick={() => {
+                closeMega()
+                setSearchOpen(true)
+              }}
+              aria-label={searchOpen ? 'Close search' : 'Open collection search'}
+              aria-expanded={searchOpen}
+            >
+              <Search />
+            </button>
+            <Link
+              className="icon-button header-wishlist"
+              to="/wishlist"
+              aria-label={`Wishlist, ${wishlist.count} saved ${wishlist.count === 1 ? 'item' : 'items'}`}
+            >
+              <Heart />
+              <span className="wishlist-count">{wishlist.count}</span>
+            </Link>
+            <a
+              className="header-instagram icon-button"
+              href={brand.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit Prem Lehanga Studio on Instagram"
+            >
+              <InstagramMark />
+            </a>
+            <Link className="header-appointment" to="/contact">
+              Private viewing <ArrowUpRight size={14} />
+            </Link>
           </div>
         </div>
-        <AnimatePresence>
-          {searchOpen && (
-            <motion.div className="header-search-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
-              <form onSubmit={submitSearch} role="search">
-                <Search size={17} aria-hidden="true" />
-                <label className="sr-only" htmlFor="site-search">Search illustrative collections</label>
-                <input autoFocus id="site-search" value={query} onChange={(event) => { setQuery(event.target.value); setSearchError('') }} placeholder="Search collections or descriptions" />
-                <button type="submit">Search <ArrowUpRight size={14} /></button>
-              </form>
-              {searchError && <p role="alert">{searchError}</p>}
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+        <CollectionsMegaMenu
+          isOpen={megaOpen}
+          onClose={closeMega}
+          onPointerEnter={openMega}
+          onPointerLeave={scheduleCloseMega}
+        />
       </header>
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation" initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }} animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }} exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}>
-            <p className="eyebrow">The world of Prem</p>
-            {navItems.map((item, index) => <NavLink key={item.to} to={item.to} end={item.to === '/'} onClick={() => setMobileOpen(false)}><span>0{index + 1}</span>{item.label}<ArrowUpRight size={17} /></NavLink>)}
-            <a className="mobile-navigation__social" href={brand.instagramUrl} target="_blank" rel="noreferrer"><InstagramMark size={16} /> Follow {brand.instagramHandle}</a>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+
+      <SearchOverlay isOpen={searchOpen} onClose={closeSearch} triggerRef={searchBtnRef} />
+      <MobileNavDrawer isOpen={mobileOpen} onClose={closeMobile} triggerRef={menuBtnRef} />
     </>
   )
 }
 
 function Footer() {
+  const { brand } = useCatalog()
   const year = new Date().getFullYear()
+  const telHref = brand.verifiedPhone ? `tel:${brand.verifiedPhone.replace(/[^\d+]/g, '')}` : ''
+
   return (
-    <footer className="site-footer">
+    <footer className="site-footer site-footer--v2">
       <div className="site-footer__top">
         <div className="footer-brand-block">
-          <Link className="wordmark wordmark--footer" to="/" aria-label="Prem Lehanga Studio home"><img src="/assets/brand/prem-logo.svg" alt="" /><span className="wordmark__text"><span>PREM</span><small>LEHANGA STUDIO</small></span></Link>
-          <p>Elegance, made unforgettable.</p>
+          <Link className="wordmark wordmark--footer" to="/" aria-label="Prem Lehanga Studio home">
+            <img src="/assets/brand/prem-logo.svg" alt="" />
+            <span className="wordmark__text"><span>PREM</span><small>LEHANGA STUDIO</small></span>
+          </Link>
+          <p>{brand.footerTagline || 'Elegance, made unforgettable.'}</p>
+          <span className="site-footer__status-pill">Independent concept preview</span>
         </div>
-        <div className="footer-column"><p className="eyebrow">Explore</p><Link to="/our-story">Our Story</Link><Link to="/lookbook">The Prem Edit</Link><Link to="/contact">Private Viewing</Link></div>
-        <div className="footer-column"><p className="eyebrow">Collections</p><Link to="/collections">Explore All</Link><Link to="/collections/bridal-lehengas">Bridal Couture</Link><Link to="/collections/reception-edits">Reception Edits</Link></div>
-        <div className="footer-column"><p className="eyebrow">Connect</p><a href={brand.instagramUrl} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a><Link to="/wishlist">Saved Designs</Link><p className="footer-visit">{brand.studioVisitCopy}</p></div>
+
+        <div className="footer-column">
+          <p className="eyebrow">Collections</p>
+          <Link to="/collections/bridal-lehengas">Bridal Lehengas</Link>
+          <Link to="/collections/wedding-couture">Wedding Couture</Link>
+          <Link to="/collections/reception-edits">Reception Edits</Link>
+          <Link to="/collections/sarees-occasion-wear">Sarees & Occasion Wear</Link>
+          <Link to="/collections">All Collections</Link>
+        </div>
+
+        <div className="footer-column">
+          <p className="eyebrow">Explore</p>
+          <Link to="/our-story">Our Story</Link>
+          <Link to="/lookbook">The Prem Edit</Link>
+          <Link to="/wishlist">Saved Designs</Link>
+        </div>
+
+        <div className="footer-column">
+          <p className="eyebrow">Support</p>
+          <Link to="/contact">Contact Studio</Link>
+          <Link to="/faq">FAQs</Link>
+          <Link to="/contact#appointment">Private Viewing</Link>
+          <Link to="/appointment-policy">Appointment Info</Link>
+        </div>
+
+        <div className="footer-column">
+          <p className="eyebrow">Policies</p>
+          <Link to="/privacy-policy">Privacy Policy</Link>
+          <Link to="/terms-and-conditions">Terms & Conditions</Link>
+          <Link to="/appointment-policy">Appointment Policy</Link>
+        </div>
+
+        <div className="footer-column">
+          <p className="eyebrow">Business & Social</p>
+          <a href={brand.instagramUrl} target="_blank" rel="noreferrer">
+            <InstagramMark size={14} /> {brand.instagramHandle} <ArrowUpRight size={13} />
+          </a>
+          {brand.whatsappEnquiry?.enabled && brand.whatsappEnquiry?.url && (
+            <a href={brand.whatsappEnquiry.url} target="_blank" rel="noreferrer">
+              WhatsApp <ArrowUpRight size={13} />
+            </a>
+          )}
+          {brand.verifiedPhone && <a href={telHref}>{brand.verifiedPhone}</a>}
+          {brand.verifiedEmail && <a href={`mailto:${brand.verifiedEmail}`}>{brand.verifiedEmail}</a>}
+          <p className="footer-visit">
+            {brand.verifiedAddress || brand.studioVisitCopy}
+          </p>
+          {brand.businessHours && <p className="footer-visit">{brand.businessHours}</p>}
+        </div>
       </div>
-      <div className="site-footer__bottom"><span>© {year} Prem Lehanga Studio</span><span>Independent website concept / demo</span><Link to="/contact">Request an appointment <ArrowDown size={13} /></Link></div>
+
+      <div className="site-footer__bottom">
+        <span>© {year} {brand.name}</span>
+        <div className="site-footer__bottom-links">
+          <span>Policy pages are drafts pending owner/legal review</span>
+          <Link to="/contact">Request an appointment <ArrowDown size={13} /></Link>
+        </div>
+      </div>
     </footer>
   )
 }
@@ -165,7 +361,7 @@ function AnimatedRoutes() {
   const reduce = useReducedMotion()
   return (
     <AnimatePresence mode="wait" initial={false}>
-      <motion.main id="main-content" className="page-shell" key={location.pathname} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -5 }} transition={{ duration: reduce ? 0 : 0.35, ease: 'easeOut' }}>
+      <motion.main id="main-content" className="page-shell" key={location.pathname} {...getPageTransitionProps(reduce)}>
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/collections" element={<CollectionsPage />} />
@@ -175,6 +371,10 @@ function AnimatedRoutes() {
           <Route path="/our-story" element={<StoryPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/privacy-policy" element={<PolicyPage slug="privacy-policy" />} />
+          <Route path="/terms-and-conditions" element={<PolicyPage slug="terms-and-conditions" />} />
+          <Route path="/appointment-policy" element={<PolicyPage slug="appointment-policy" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </motion.main>
@@ -183,13 +383,27 @@ function AnimatedRoutes() {
 }
 
 export default function SiteLayout() {
+  const location = useLocation()
+  const isAdminRoute = location.pathname === '/admin' || location.pathname.startsWith('/admin/')
+
+  if (isAdminRoute) {
+    return (
+      <Suspense fallback={<div style={{ padding: '48px', fontFamily: 'Manrope, sans-serif', color: '#3B0C1D' }}>Loading studio admin…</div>}>
+        <AdminApp />
+      </Suspense>
+    )
+  }
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <ScrollToTop />
       <IntroScreen />
       <Header />
       <AnimatedRoutes />
       <Footer />
+      <QuickViewDialog />
+      <WishlistToast />
     </>
   )
 }

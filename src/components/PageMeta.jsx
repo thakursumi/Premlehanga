@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export default function PageMeta({ title, description }) {
+export default function PageMeta({ title, description, ogImage }) {
   useEffect(() => {
     const fullTitle = `${title} | Prem Lehanga Studio`
     document.title = fullTitle
@@ -24,6 +24,10 @@ export default function PageMeta({ title, description }) {
       ['og:title', fullTitle],
       ['og:description', description],
     ]
+    if (ogImage) {
+      const resolved = ogImage.startsWith('http') ? ogImage : `${window.location.origin}${ogImage}`
+      openGraph.push(['og:image', resolved])
+    }
     for (const [property, content] of openGraph) {
       let tag = document.querySelector(`meta[property="${property}"]`)
       if (!tag) {
@@ -33,7 +37,7 @@ export default function PageMeta({ title, description }) {
       }
       tag.setAttribute('content', content)
     }
-  }, [title, description])
+  }, [title, description, ogImage])
 
   return null
 }

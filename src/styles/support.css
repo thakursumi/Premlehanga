@@ -1,0 +1,448 @@
+/* ==========================================================================
+   PREM LEHANGA STUDIO — PHASE 16 SUPPORT, CONTACT, FAQ, POLICIES & FOOTER
+   Royal Burgundy (#3B0C1D) × Champagne (#C8A575) × Ivory (#FAF5ED)
+   ========================================================================== */
+
+/* ── Global Luxury Footer Upgrade ─────────────────────────────────────────── */
+.site-footer--v2 .site-footer__top {
+  max-width: var(--container-max);
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) repeat(4, minmax(120px, 1fr)) minmax(180px, 1.2fr);
+  gap: var(--space-8);
+  margin: 0 auto;
+  padding-bottom: var(--space-10);
+}
+
+.site-footer__contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-footer__status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-3);
+  padding: 5px 10px;
+  border: 1px solid rgba(200, 165, 117, 0.35);
+  border-radius: 999px;
+  color: var(--palette-champagne-soft);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-footer__bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* ── Shared Contact Channel Cards ─────────────────────────────────────────── */
+.contact-channels {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.channel-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid rgba(200, 165, 117, 0.28);
+  border-radius: 6px;
+  background: rgba(255, 252, 247, 0.04);
+  color: var(--color-text-inverse);
+}
+
+.channel-row--light {
+  border-color: var(--color-border-subtle);
+  background: var(--palette-warm-white);
+  color: var(--palette-espresso);
+}
+
+.channel-row__icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 165, 117, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--palette-champagne-soft);
+}
+
+.channel-row--light .channel-row__icon {
+  border-color: var(--color-border-accent);
+  color: var(--palette-burgundy);
+}
+
+.channel-row__body {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.channel-row__body span {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--palette-champagne-soft);
+}
+
+.channel-row--light .channel-row__body span {
+  color: var(--palette-champagne-ink);
+}
+
+.channel-row__body strong,
+.channel-row__body a {
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  word-break: break-word;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.channel-row__body a:hover {
+  text-decoration: underline;
+}
+
+.channel-row__body small {
+  font-size: 12px;
+  color: var(--color-text-inverse-muted);
+}
+
+.channel-row--light .channel-row__body small {
+  color: var(--palette-muted);
+}
+
+/* ── Honest Trust Strip ───────────────────────────────────────────────────── */
+.trust-strip {
+  padding: var(--space-12) var(--page-gutter);
+  background: var(--palette-warm-white);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.trust-strip__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.trust-item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.trust-item svg {
+  color: var(--palette-wine);
+}
+
+.trust-item h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--palette-burgundy);
+  line-height: 1.2;
+}
+
+.trust-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--palette-muted);
+}
+
+/* ── Contact Page Compact Hero & Support Band ─────────────────────────────── */
+.contact-hero--compact {
+  padding: clamp(88px, 10vw, 128px) var(--page-gutter) clamp(36px, 5vw, 56px);
+}
+
+.contact-faq-preview {
+  padding: var(--space-14) var(--page-gutter);
+  background: var(--palette-ivory);
+}
+
+.contact-faq-preview__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.contact-faq-preview__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.contact-faq-preview__head h2 {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 400;
+  color: var(--palette-burgundy);
+  line-height: 1.1;
+}
+
+.contact-faq-preview__head em {
+  color: var(--palette-wine);
+}
+
+/* ── FAQ Page & Accessible Accordion ──────────────────────────────────────── */
+.info-hero {
+  padding: clamp(92px, 11vw, 136px) var(--page-gutter) clamp(40px, 5vw, 60px);
+  background-color: var(--palette-burgundy);
+  background-image: url("/images/textures/burgundy-jaali-weave.svg");
+  background-size: 96px 96px;
+  color: var(--color-text-inverse);
+  border-bottom: 1px solid rgba(200, 165, 117, 0.3);
+}
+
+.info-hero__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.info-hero .eyebrow {
+  color: var(--palette-champagne-soft);
+}
+
+.info-hero h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 5vw, 62px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--palette-warm-white);
+}
+
+.info-hero h1 em {
+  color: var(--palette-champagne-soft);
+}
+
+.info-hero__lead {
+  max-width: 680px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text-inverse-muted);
+}
+
+.faq-section {
+  padding: var(--space-12) var(--page-gutter) var(--space-16);
+  background: var(--palette-ivory);
+}
+
+.faq-section__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.faq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 58px;
+  padding: var(--space-4) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--palette-burgundy);
+}
+
+.faq-trigger__meta {
+  display: grid;
+  gap: 4px;
+}
+
+.faq-trigger__cat {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--palette-champagne-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.faq-trigger__q {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.faq-trigger svg {
+  flex: none;
+  color: var(--palette-wine);
+  transition: transform 180ms ease;
+}
+
+.faq-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.faq-panel {
+  padding: 0 0 var(--space-5);
+  color: var(--palette-espresso);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 72ch;
+}
+
+.faq-panel p {
+  margin: 0;
+}
+
+/* ── Policy Editorial Pages ───────────────────────────────────────────────── */
+.policy-body {
+  padding: var(--space-12) var(--page-gutter) var(--space-16);
+  background: var(--palette-ivory);
+}
+
+.policy-body__inner {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.policy-draft-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: #f8f0e2;
+  border: 1px solid #e4d1b1;
+  border-left: 3px solid var(--palette-champagne-ink);
+  border-radius: 6px;
+  color: #5b4322;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.policy-draft-banner--published {
+  background: #eaf4ef;
+  border-color: #b7d7c8;
+  border-left-color: #21523f;
+  color: #21523f;
+}
+
+.policy-section {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.policy-section:last-of-type {
+  border-bottom: 0;
+}
+
+.policy-section h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 500;
+  color: var(--palette-burgundy);
+  line-height: 1.2;
+}
+
+.policy-section p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--palette-espresso);
+}
+
+.policy-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.form-policy-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--color-text-inverse-muted);
+}
+
+.form-policy-note a {
+  color: var(--palette-champagne-soft);
+  text-decoration: underline;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 1180px) {
+  .site-footer--v2 .site-footer__top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .trust-strip__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer--v2 .site-footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .site-footer--v2 .footer-brand-block {
+    grid-column: 1 / -1;
+  }
+
+  .trust-strip__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-footer--v2 .site-footer__top {
+    grid-template-columns: 1fr;
+  }
+}

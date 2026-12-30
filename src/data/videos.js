@@ -1,3 +1,5 @@
+import { generatedImages } from './generatedImages'
+
 export const videoClips = [
   {
     id: '01',
@@ -7,6 +9,8 @@ export const videoClips = [
     poster: '/assets/video/prem-reel-01-poster.jpg',
     alt: 'A model presenting an ornate red outfit in a studio.',
     duration: '18 seconds',
+    collectionSlug: 'bridal-lehengas',
+    collectionLabel: 'Bridal Lehengas',
   },
   {
     id: '02',
@@ -16,6 +20,8 @@ export const videoClips = [
     poster: '/assets/video/prem-reel-02-poster.jpg',
     alt: 'A model wearing a black embellished occasion outfit.',
     duration: '50 seconds',
+    collectionSlug: 'sarees-occasion-wear',
+    collectionLabel: 'Sarees & Occasion Wear',
   },
   {
     id: '03',
@@ -25,6 +31,8 @@ export const videoClips = [
     poster: '/assets/video/prem-reel-03-poster.jpg',
     alt: 'A pale ivory embroidered occasion outfit, shown in a fashion studio.',
     duration: '24 seconds',
+    collectionSlug: 'wedding-couture',
+    collectionLabel: 'Wedding Couture',
   },
   {
     id: '04',
@@ -34,6 +42,8 @@ export const videoClips = [
     poster: '/assets/video/prem-reel-04-poster.jpg',
     alt: 'A model in a richly embellished rose and gold bridal ensemble.',
     duration: '32 seconds',
+    collectionSlug: 'bridal-lehengas',
+    collectionLabel: 'Bridal Lehengas',
   },
   {
     id: '05',
@@ -43,7 +53,56 @@ export const videoClips = [
     poster: '/assets/video/prem-reel-05-poster.jpg',
     alt: 'A model presenting a blush pink evening outfit.',
     duration: '30 seconds',
+    collectionSlug: 'reception-edits',
+    collectionLabel: 'Reception Edits',
   },
 ]
 
-export const mediaNote = 'Video clips and the campaign photograph were supplied for this website concept. Descriptive names and collection groupings are illustrative, not confirmed product listings.'
+export const editorialStills = [
+  {
+    id: 'ed-01',
+    title: 'Royal Crimson Study',
+    caption: 'Editorial concept campaign beneath warm sandstone arches.',
+    collectionSlug: 'bridal-lehengas',
+    collectionLabel: 'Bridal Lehengas',
+    responsive: generatedImages['hero-crimson-bridal'],
+    image: generatedImages['hero-crimson-bridal'].src,
+    alt: 'Editorial concept portrait of a bride in a deep crimson lehenga with antique gold embroidery beneath heritage arches.',
+    conceptMedia: true,
+  },
+  {
+    id: 'ed-02',
+    title: 'Ivory in Still Light',
+    caption: 'Architectural daylight framing soft champagne textures.',
+    collectionSlug: 'wedding-couture',
+    collectionLabel: 'Wedding Couture',
+    responsive: generatedImages['bridal-edit-ivory'],
+    image: generatedImages['bridal-edit-ivory'].src,
+    alt: 'Editorial concept portrait of an ivory and champagne embroidered lehenga against a sunlit plaster wall.',
+    conceptMedia: true,
+  },
+  {
+    id: 'ed-03',
+    title: 'Surface & Thread',
+    caption: 'Macro concept study of deep burgundy silk and metallic work.',
+    collectionSlug: 'bridal-lehengas',
+    collectionLabel: 'Bridal Lehengas',
+    responsive: generatedImages['story-zardozi-macro'],
+    image: generatedImages['story-zardozi-macro'].src,
+    alt: 'Macro editorial concept close-up of burgundy raw silk with antique champagne-gold embroidery and seed pearls.',
+    conceptMedia: true,
+  },
+  {
+    id: 'ed-04',
+    title: 'Twilight Reception',
+    caption: 'Candlelit blush and rose-gold tones after dusk.',
+    collectionSlug: 'reception-edits',
+    collectionLabel: 'Reception Edits',
+    responsive: generatedImages['reception-edits-cover'],
+    image: generatedImages['reception-edits-cover'].src,
+    alt: 'Editorial concept portrait of a dusty rose and blush-gold reception lehenga in a candlelit twilight gallery.',
+    conceptMedia: true,
+  },
+]
+
+export const mediaNote = 'Video clips were supplied for this website concept. Descriptive names and collection pairings are illustrative, not confirmed product listings or inventory claims.'

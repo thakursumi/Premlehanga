@@ -1,0 +1,229 @@
+/* ==========================================================================
+   PREM LEHANGA STUDIO — GLOBAL DESIGN TOKENS
+   Direction: Royal Burgundy × Champagne
+   Single source of truth for Phases 02–20.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Primitive Brand Palette
+     ------------------------------------------------------------------------ */
+  --palette-burgundy: #3b0c1d;        /* Primary deep burgundy */
+  --palette-wine: #641c35;            /* Secondary royal wine */
+  --palette-royal-wine: var(--palette-wine); /* Semantic alias */
+  --palette-burgundy-deep: #2a0714;   /* Deep tonal anchor for overlays/footer */
+  --palette-ivory: #faf5ed;           /* Premium ivory */
+  --palette-parchment: #f1e8db;       /* Secondary warm editorial surface */
+  --palette-warm-white: #fffcf7;      /* Pure warm white surface */
+  --palette-champagne: #c8a575;       /* Champagne gold accent */
+  --palette-champagne-soft: #dfc49c;  /* Highlight champagne on dark surfaces */
+  --palette-champagne-ink: #7a5a30;   /* Accessible antique gold text on light (5.81:1 on ivory) */
+  --palette-espresso: #211719;        /* Dark espresso primary ink (16.11:1 on ivory) */
+  --palette-muted: #73645f;           /* Muted supporting text (5.21:1 on ivory) */
+  --palette-muted-soft: #62544f;      /* Muted text on parchment (5.97:1) */
+  --palette-border: #e4d9ca;          /* Soft neutral border */
+  --palette-border-strong: #c8baa6;   /* Interactive border */
+  --palette-success: #275845;         /* Light-surface success (7.53:1 on ivory) */
+  --palette-success-light: #bfe0ce;   /* Dark-surface success (11.76:1 on burgundy) */
+  --palette-error: #9e2a2b;           /* Light-surface error (6.86:1 on ivory) */
+  --palette-error-light: #f4c7c3;     /* Dark-surface error (10.99:1 on burgundy) */
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Color Tokens
+     ------------------------------------------------------------------------ */
+  --color-bg-primary: var(--palette-ivory);
+  --color-bg-secondary: var(--palette-parchment);
+  --color-bg-surface: var(--palette-warm-white);
+  --color-bg-brand: var(--palette-burgundy);
+  --color-bg-brand-alt: var(--palette-wine);
+  --color-bg-brand-deep: var(--palette-burgundy-deep);
+  --color-bg-header: rgba(250, 245, 237, 0.94);
+  --color-bg-header-scrolled: rgba(255, 252, 247, 0.97);
+  --color-bg-overlay: rgba(26, 9, 15, 0.92);
+  --color-bg-overlay-soft: rgba(33, 23, 25, 0.34);
+  --color-bg-disabled: rgba(115, 100, 95, 0.14);
+
+  --color-text-heading: var(--palette-burgundy);
+  --color-text-body: var(--palette-espresso);
+  --color-text-muted: var(--palette-muted);
+  --color-text-muted-paper: var(--palette-muted-soft);
+  --color-text-accent: var(--palette-champagne-ink);
+  --color-text-inverse: var(--palette-ivory);
+  --color-text-inverse-bright: var(--palette-warm-white);
+  --color-text-inverse-muted: #e3d7c9;    /* >11:1 on burgundy, >7.5:1 on wine */
+  --color-text-inverse-accent: var(--palette-champagne-soft);
+  --color-text-disabled: rgba(115, 100, 95, 0.65);
+
+  --color-cta-primary-bg: var(--palette-burgundy);
+  --color-cta-primary-bg-hover: var(--palette-wine);
+  --color-cta-primary-text: var(--palette-warm-white);
+  --color-cta-accent-bg: var(--palette-champagne);
+  --color-cta-accent-bg-hover: var(--palette-warm-white);
+  --color-cta-accent-text: var(--palette-burgundy);
+  --color-cta-outline-light: rgba(250, 245, 237, 0.62);
+  --color-cta-outline-dark: rgba(59, 12, 29, 0.56);
+
+  --color-border-subtle: var(--palette-border);
+  --color-border-default: var(--palette-border-strong);
+  --color-border-brand: rgba(59, 12, 29, 0.24);
+  --color-border-accent: rgba(200, 165, 117, 0.55);
+  --color-border-accent-soft: rgba(200, 165, 117, 0.34);
+  --color-focus-ring: var(--palette-champagne);
+  --color-focus-ring-light: var(--palette-wine);
+
+  --color-state-success: var(--palette-success);
+  --color-state-success-bg: rgba(39, 88, 69, 0.08);
+  --color-state-success-inverse: var(--palette-success-light);
+  --color-state-error: var(--palette-error);
+  --color-state-error-bg: rgba(158, 42, 43, 0.07);
+  --color-state-error-inverse: var(--palette-error-light);
+  --color-state-error-inverse-bg: rgba(244, 199, 195, 0.1);
+
+  /* Backward-compatible legacy aliases for existing Phase 01 selectors */
+  --wine: var(--palette-burgundy-deep);
+  --burgundy: var(--palette-burgundy);
+  --royal-wine: var(--palette-wine);
+  --gold: var(--palette-champagne);
+  --soft-gold: var(--palette-champagne-soft);
+  --ivory: var(--palette-ivory);
+  --paper: var(--palette-parchment);
+  --warm-white: var(--palette-warm-white);
+  --ink: var(--palette-espresso);
+  --plum: var(--palette-espresso);
+  --hairline: var(--color-border-subtle);
+
+  /* ------------------------------------------------------------------------
+     3. Typography System — Cormorant Garamond × Manrope
+     ------------------------------------------------------------------------ */
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Baskerville", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --serif: var(--font-serif);
+  --sans: var(--font-sans);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Fluid Type Scale (accessible >= 12px UI floor; 16px inputs) */
+  --text-display: clamp(2.75rem, 5.2vw, 4.75rem);      /* 44px – 76px */
+  --text-h1: clamp(2.5rem, 5vw, 4.5rem);               /* 40px – 72px */
+  --text-h2: clamp(2.125rem, 4.1vw, 3.75rem);          /* 34px – 60px */
+  --text-h3: clamp(1.375rem, 2.2vw, 1.875rem);         /* 22px – 30px */
+  --text-h4: clamp(1.25rem, 1.6vw, 1.5rem);            /* 20px – 24px */
+  --text-h5: 1.125rem;                                 /* 18px */
+  --text-h6: 1rem;                                     /* 16px */
+  --text-lead: clamp(1.1875rem, 1.5vw, 1.375rem);      /* 19px – 22px (serif) */
+  --text-body: 0.9375rem;                              /* 15px */
+  --text-body-sm: 0.875rem;                            /* 14px */
+  --text-nav: 0.75rem;                                 /* 12px (tracked) */
+  --text-product-title: clamp(1.1875rem, 1.7vw, 1.5rem); /* 19px – 24px */
+  --text-product-meta: 0.8125rem;                      /* 13px */
+  --text-button: 0.75rem;                              /* 12px (uppercase tracked) */
+  --text-label: 0.75rem;                               /* 12px */
+  --text-input: 1rem;                                  /* 16px (prevents iOS zoom) */
+  --text-caption: 0.75rem;                             /* 12px */
+  --text-error: 0.8125rem;                             /* 13px */
+  --text-eyebrow: 0.75rem;                             /* 12px */
+
+  --leading-display: 0.96;
+  --leading-heading: 1.02;
+  --leading-snug: 1.25;
+  --leading-body: 1.72;
+  --leading-ui: 1.4;
+
+  --tracking-tight: -0.028em;
+  --tracking-normal: 0;
+  --tracking-ui: 0.04em;
+  --tracking-button: 0.11em;
+  --tracking-eyebrow: 0.16em;
+  --tracking-wordmark: 0.18em;
+
+  /* ------------------------------------------------------------------------
+     4. Spacing Scale (4px base rhythm)
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-28: 7rem;     /* 112px */
+
+  /* Layout & Container Tokens */
+  --page-gutter: clamp(1.25rem, 5vw, 5.5rem); /* 20px – 88px */
+  --container-max: 90rem;                     /* 1440px */
+  --container-wide: 105rem;                   /* 1680px */
+  --container-narrow: 48rem;                  /* 768px */
+  --section-pad-y: clamp(4.25rem, 7.5vw, 7rem); /* 68px – 112px */
+  --section-pad-y-dark: clamp(4rem, 7vw, 6.5rem);
+  --grid-gap: clamp(1rem, 2.2vw, 2rem);
+  --grid-gap-mobile: 0.875rem;
+  --header-height: 5rem;        /* 80px */
+  --header-height-mobile: 4.5rem; /* 72px */
+  --ribbon-height: 2rem;        /* 32px */
+  --tap-target: 2.75rem;        /* 44px minimum WCAG / Apple HIG touch target */
+
+  /* ------------------------------------------------------------------------
+     5. Borders, Radii & Elevation
+     ------------------------------------------------------------------------ */
+  --border-width: 1px;
+  --border-subtle: var(--border-width) solid var(--color-border-subtle);
+  --border-default: var(--border-width) solid var(--color-border-default);
+  --border-accent: var(--border-width) solid var(--color-border-accent);
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-full: 9999px;
+
+  --shadow-none: none;
+  --shadow-subtle: 0 8px 24px rgba(33, 23, 25, 0.06);
+  --shadow-panel: 0 18px 42px rgba(42, 7, 20, 0.14);
+  --shadow-modal: 0 28px 80px rgba(18, 5, 10, 0.45);
+
+  /* ------------------------------------------------------------------------
+     6. Z-Index Scale
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-content: 1;
+  --z-sticky: 20;
+  --z-mobile-nav: 29;
+  --z-header: 30;
+  --z-popover: 35;
+  --z-tooltip: 40;
+  --z-toast: 60;
+  --z-modal: 70;
+  --z-intro: 80;
+  --z-skip: 100;
+
+  /* ------------------------------------------------------------------------
+     7. Transitions & Motion Tokens
+     ------------------------------------------------------------------------ */
+  --ease-couture: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.2, 0.65, 0.25, 1);
+  --duration-micro: 180ms;
+  --duration-fast: 260ms;
+  --duration-base: 380ms;
+  --duration-image: 850ms;
+  --transition-color: color var(--duration-micro) var(--ease-couture),
+                      background-color var(--duration-micro) var(--ease-couture),
+                      border-color var(--duration-micro) var(--ease-couture);
+  --transition-transform: transform var(--duration-fast) var(--ease-couture);
+  --transition-image: transform var(--duration-image) var(--ease-soft);
+
+  /* Reference Breakpoints (CSS comments — used in @media rules)
+     --bp-xs: 380px
+     --bp-sm: 480px
+     --bp-md: 700px
+     --bp-lg: 900px
+     --bp-xl: 1120px
+     --bp-2xl: 1440px
+     --bp-3xl: 1920px */
+}

@@ -1,0 +1,652 @@
+/* ==========================================================================
+   PREM LEHANGA STUDIO — COMPLETE LUXURY HOMEPAGE (PHASE 06)
+   Tight editorial rhythm, balanced Royal Burgundy × Champagne alternation,
+   zero orphan grids, zero duplicated photo walls, 320px–2560px support.
+   ========================================================================== */
+
+.home-section {
+  padding: clamp(56px, 6.2vw, 88px) var(--page-gutter);
+  scroll-margin-top: 90px;
+}
+
+.home-section__inner {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+}
+
+.home-section.home-section--ivory {
+  background: var(--palette-ivory);
+  color: var(--palette-espresso);
+}
+
+.home-section.home-section--parchment {
+  background: var(--palette-parchment);
+  color: var(--palette-espresso);
+}
+
+.home-section.home-section--white {
+  background: var(--palette-warm-white);
+  color: var(--palette-espresso);
+}
+
+.home-section.home-section--wine {
+  background: var(--palette-royal-wine);
+  color: var(--color-text-inverse);
+}
+
+.home-section.home-section--burgundy {
+  background-color: var(--palette-burgundy);
+  background-image:
+    radial-gradient(ellipse at 4% 82%, rgba(200, 165, 117, 0.1), transparent 46%),
+    url("/images/textures/burgundy-jaali-weave.svg");
+  background-size: auto, 96px 96px;
+  color: var(--color-text-inverse);
+}
+
+.home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-8);
+  margin-bottom: clamp(28px, 3.6vw, 44px);
+}
+
+.home-head .section-heading {
+  margin: 0;
+}
+
+.home-head__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* 02. Collection Discovery (Balanced 4-col editorial grid) */
+.home-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.home-collection-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-collection-card__media {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--palette-parchment);
+}
+
+.home-collection-card__media .image-asset {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: var(--transition-image);
+}
+
+.home-collection-card:hover .home-collection-card__media .image-asset {
+  transform: scale(1.035);
+}
+
+.home-collection-card__body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.home-collection-card__body h3 {
+  margin: 4px 0 3px;
+  color: var(--palette-burgundy);
+  font: var(--weight-regular) clamp(1.3rem, 1.8vw, 1.65rem) / 1.08 var(--font-serif);
+}
+
+.home-collection-card__body small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+}
+
+.home-collection-card__arrow {
+  flex: 0 0 var(--tap-target);
+  width: var(--tap-target);
+  height: var(--tap-target);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--palette-champagne);
+  border-radius: var(--radius-full);
+  color: var(--palette-burgundy);
+  transition: var(--transition-color), var(--transition-transform);
+}
+
+.home-collection-card:hover .home-collection-card__arrow {
+  transform: rotate(45deg);
+  background: var(--palette-burgundy);
+  border-color: var(--palette-burgundy);
+  color: var(--palette-warm-white);
+}
+
+/* 03. Featured Creations Carousel (Fixes 4+1 orphan grid!) */
+.featured-carousel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.featured-carousel__hint {
+  margin: 0;
+  color: var(--color-text-muted-paper);
+  font-size: var(--text-body-sm);
+}
+
+.featured-carousel__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.carousel-arrow {
+  width: var(--tap-target);
+  height: var(--tap-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-brand);
+  border-radius: var(--radius-full);
+  background: var(--palette-warm-white);
+  color: var(--palette-burgundy);
+  cursor: pointer;
+  transition: var(--transition-color), opacity var(--duration-micro) var(--ease-couture);
+}
+
+.carousel-arrow:hover:not(:disabled) {
+  background: var(--palette-burgundy);
+  border-color: var(--palette-burgundy);
+  color: var(--palette-warm-white);
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.featured-carousel__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 72px) / 4);
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: var(--space-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--palette-champagne) transparent;
+}
+
+.featured-carousel__track:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 6px;
+}
+
+.featured-carousel__item {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.featured-carousel .product-card--raised {
+  padding-top: 0;
+}
+
+.featured-footer-cta {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-8);
+}
+
+/* 04. Signature Bridal Editorial */
+.home-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.home-editorial__media {
+  position: relative;
+  z-index: var(--z-content);
+  width: min(100%, 490px);
+}
+
+.home-editorial__media .image-asset {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.home-editorial__frame {
+  position: absolute;
+  z-index: -1;
+  inset: 16px -16px -16px 16px;
+  border: 1px solid var(--color-border-accent-soft);
+  pointer-events: none;
+}
+
+.home-editorial__copy {
+  max-width: 490px;
+}
+
+.home-editorial__copy .eyebrow {
+  color: var(--color-text-inverse-accent);
+  margin-bottom: var(--space-4);
+}
+
+.home-editorial__copy h2 {
+  margin: 0 0 var(--space-5);
+  color: var(--palette-warm-white);
+  font: var(--weight-regular) clamp(2.4rem, 4.6vw, 4.1rem) / 0.94 var(--font-serif);
+}
+
+.home-editorial__copy h2 em {
+  color: var(--palette-champagne-soft);
+}
+
+.home-editorial__copy > p:not(.eyebrow):not(.home-editorial__disclosure) {
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  margin-bottom: var(--space-6);
+}
+
+.home-editorial__disclosure {
+  margin: var(--space-6) 0 0;
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 05. Explore by Occasion (Editorial Typographic Ledger — zero repeated photos!) */
+.occasion-ledger {
+  border-top: var(--border-subtle);
+}
+
+.occasion-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1.05fr) minmax(0, 1.35fr) 172px;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding: clamp(20px, 2.4vw, 28px) 0;
+  border-bottom: var(--border-subtle);
+  transition: var(--transition-color);
+}
+
+.occasion-row:hover {
+  border-color: var(--palette-champagne);
+}
+
+.occasion-row__num {
+  font: var(--weight-regular) 15px var(--font-serif);
+  color: var(--color-text-accent);
+}
+
+.occasion-row__title {
+  margin: 0;
+  color: var(--palette-burgundy);
+  font: var(--weight-regular) clamp(1.5rem, 2.4vw, 2.1rem) / 1.05 var(--font-serif);
+  transition: var(--transition-color);
+}
+
+.occasion-row:hover .occasion-row__title {
+  color: var(--palette-royal-wine);
+}
+
+.occasion-row__desc {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-body-sm);
+  line-height: 1.55;
+}
+
+.occasion-row__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  color: var(--palette-burgundy);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.occasion-row__action svg {
+  transition: var(--transition-transform);
+}
+
+.occasion-row:hover .occasion-row__action svg {
+  transform: translate(3px, -3px);
+}
+
+/* 06. Craftsmanship & Detail */
+.home-craft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.home-craft__copy {
+  max-width: 520px;
+}
+
+.home-craft__copy h2 {
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--palette-burgundy);
+  font: var(--weight-regular) clamp(2.25rem, 4.4vw, 3.85rem) / 0.96 var(--font-serif);
+}
+
+.home-craft__copy h2 em {
+  color: var(--palette-royal-wine);
+}
+
+.home-craft__copy > p {
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.craft-pillars {
+  margin: var(--space-6) 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-subtle);
+}
+
+.craft-pillars li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-subtle);
+  font-size: var(--text-body-sm);
+}
+
+.craft-pillars strong {
+  color: var(--palette-burgundy);
+  font-weight: var(--weight-semibold);
+}
+
+.craft-pillars span {
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.home-craft__media {
+  position: relative;
+  width: min(100%, 490px);
+  justify-self: end;
+}
+
+.home-craft__media .image-asset {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.home-craft__caption {
+  display: block;
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* 08. Personal Viewing Experience */
+.home-viewing {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.home-viewing__intro .eyebrow {
+  color: var(--color-text-inverse-accent);
+  margin-bottom: var(--space-4);
+}
+
+.home-viewing__intro h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--palette-warm-white);
+  font: var(--weight-regular) clamp(2.25rem, 4.4vw, 3.85rem) / 0.94 var(--font-serif);
+}
+
+.home-viewing__intro h2 em {
+  color: var(--palette-champagne-soft);
+}
+
+.home-viewing__intro > p:not(.eyebrow) {
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.viewing-steps {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border-accent-soft);
+}
+
+.viewing-steps li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-accent-soft);
+  font-size: var(--text-body-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+.viewing-steps span {
+  font-family: var(--font-serif);
+  color: var(--palette-champagne-soft);
+}
+
+.home-viewing__panel {
+  min-width: 0;
+  padding: clamp(24px, 3.5vw, 44px);
+  border: 1px solid var(--color-border-accent-soft);
+  background: rgba(42, 7, 20, 0.56);
+}
+
+/* 09. Brand Introduction */
+.home-brand {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.home-brand__media {
+  position: relative;
+  width: min(100%, 440px);
+}
+
+.home-brand__media .image-asset {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.home-brand__copy {
+  max-width: 540px;
+}
+
+.home-brand__copy h2 {
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--palette-burgundy);
+  font: var(--weight-regular) clamp(2.25rem, 4.4vw, 3.75rem) / 0.96 var(--font-serif);
+}
+
+.home-brand__copy h2 em {
+  color: var(--palette-royal-wine);
+}
+
+.home-brand__lead {
+  color: var(--palette-espresso);
+  font: var(--weight-regular) var(--text-lead) / 1.4 var(--font-serif);
+  margin-bottom: var(--space-4);
+}
+
+.home-brand__copy > p:not(.eyebrow):not(.home-brand__lead) {
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  margin-bottom: var(--space-6);
+}
+
+/* 10. Studio Journal & Connect */
+.home-connect {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.connect-panel {
+  padding: clamp(28px, 3.6vw, 44px);
+  border: var(--border-subtle);
+  background: var(--palette-warm-white);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.connect-panel__icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--palette-champagne);
+  border-radius: var(--radius-full);
+  color: var(--palette-burgundy);
+}
+
+.connect-panel h3 {
+  margin: 0;
+  color: var(--palette-burgundy);
+  font: var(--weight-regular) clamp(1.85rem, 3vw, 2.5rem) / 1 var(--font-serif);
+}
+
+.connect-panel h3 em {
+  color: var(--palette-royal-wine);
+}
+
+.connect-panel p:not(.eyebrow) {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  max-width: 440px;
+}
+
+.connect-panel__handle {
+  color: var(--color-text-accent);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .featured-carousel__track {
+    grid-auto-columns: calc((100% - 48px) / 3);
+  }
+}
+
+@media (max-width: 1024px) {
+  .home-collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-editorial,
+  .home-craft,
+  .home-viewing,
+  .home-brand {
+    grid-template-columns: 1fr;
+  }
+  .home-craft__media,
+  .home-editorial__media,
+  .home-brand__media {
+    justify-self: start;
+    max-width: 460px;
+  }
+  .occasion-row {
+    grid-template-columns: 40px 1fr auto;
+  }
+  .occasion-row__desc {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .featured-carousel__track {
+    grid-auto-columns: calc((100% - 16px) / 2);
+    gap: 16px;
+  }
+  .home-connect {
+    grid-template-columns: 1fr;
+  }
+  .home-head__meta {
+    align-items: flex-start;
+  }
+  .home-editorial__frame {
+    inset: 12px -12px -12px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-collections-grid {
+    grid-template-columns: 1fr;
+  }
+  .featured-carousel__track {
+    grid-auto-columns: 82%;
+    gap: 14px;
+  }
+  .occasion-row {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2) var(--space-3);
+  }
+  .occasion-row__num {
+    display: none;
+  }
+  .occasion-row__desc {
+    grid-column: 1 / -1;
+  }
+  .craft-pillars li {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .craft-pillars span {
+    text-align: left;
+  }
+}

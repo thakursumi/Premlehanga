@@ -4,12 +4,16 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "vite --host 127.0.0.1",
+    "api": "node server/index.js",
+    "admin:create": "node server/createAdmin.js",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:unit": "node --test tests/validation.test.mjs tests/catalogue.test.mjs tests/productDiscovery.test.mjs tests/wishlistStorage.test.mjs tests/bookingApi.test.mjs tests/adminApi.test.mjs tests/notifications.test.mjs tests/phase19Contracts.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "better-sqlite3": "^12.11.1",
     "lucide-react": "^1.61.0",
     "motion": "^14.6.0",
     "react": "^19.3.1",

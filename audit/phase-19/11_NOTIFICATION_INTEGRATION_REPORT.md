@@ -1,0 +1,5 @@
+# 11 — Notification Integration Report — Prem Lehanga Studio (Phase 19)
+
+- **Providers Implemented:** **Resend** (Email REST API with `Idempotency-Key` + Svix webhooks) and **Meta WhatsApp Business Cloud API** (`v21.0`, template-only + `X-Hub-Signature-256` webhooks).
+- **Automated Verification (Mocked `fetchImpl`):** `7/7` suites passed in `tests/notifications.test.mjs` covering timezone reminder calculation (`Asia/Kolkata`), secret redaction, unconfigured `Pending` honesty (`0` retries burned), lifecycle scheduling/cancellation, concurrent worker leases, stale-lease crash recovery, `429`/`401` classification, HMAC signature & replay checks, duplicate/out-of-order rejection, and RBAC.
+- **Real External Delivery Verification:** **Not yet executed** — live email/WhatsApp sending remains **Disconnected / Not Yet Operational** until the studio owner supplies verified Resend domain/API key, Meta WABA/Phone ID/token/approved templates, and `CRON_SECRET`. Zero real customer messages sent during testing.

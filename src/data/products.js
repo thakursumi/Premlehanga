@@ -1,3 +1,5 @@
+import { generatedImages } from './generatedImages'
+
 export const products = [
   {
     slug: 'crimson-bridal-ensemble',
@@ -7,8 +9,10 @@ export const products = [
     description: 'A considered placeholder for a ceremonial statement look.',
     variant: 'carmine',
     number: '01',
-    image: '/assets/video/prem-reel-01-poster.jpg',
-    imageAlt: 'A model presenting a red embroidered occasion outfit in a studio; still from a user-supplied video.',
+    image: generatedImages['crimson-bridal-ensemble-01'].src,
+    responsive: generatedImages['crimson-bridal-ensemble-01'],
+    imageAlt: 'Editorial concept studio lookbook portrait of a crimson velvet-and-silk bridal lehenga with antique champagne-gold zardozi motifs.',
+    conceptMedia: true,
     demo: true,
   },
   {
@@ -19,8 +23,10 @@ export const products = [
     description: 'An illustrative expression of quiet occasion dressing.',
     variant: 'ivory',
     number: '02',
-    image: '/assets/video/prem-reel-03-poster.jpg',
-    imageAlt: 'A pale embroidered outfit shown in a user-supplied studio video.',
+    image: generatedImages['ivory-embroidered-lehenga-01'].src,
+    responsive: generatedImages['ivory-embroidered-lehenga-01'],
+    imageAlt: 'Editorial concept studio lookbook portrait of an ivory raw silk lehenga with antique-champagne resham embroidery and scalloped organza dupatta.',
+    conceptMedia: true,
     demo: true,
   },
   {
@@ -31,8 +37,10 @@ export const products = [
     description: 'A sample edit for celebrations that continue into evening.',
     variant: 'rose',
     number: '03',
-    image: '/assets/video/prem-reel-04-poster.jpg',
-    imageAlt: 'A model presenting an embellished rose and gold outfit; still from a user-supplied video.',
+    image: generatedImages['rose-gold-occasion-edit-01'].src,
+    responsive: generatedImages['rose-gold-occasion-edit-01'],
+    imageAlt: 'Editorial concept studio lookbook portrait of a rose-gold and dusty-mauve embroidered silk lehenga with sheer dupatta.',
+    conceptMedia: true,
     demo: true,
   },
   {
@@ -40,7 +48,7 @@ export const products = [
     title: 'Midnight Wedding Ensemble',
     category: 'Sarees & Occasion Wear',
     collection: 'sarees-occasion-wear',
-    description: 'A place-holder for a more dramatic celebratory silhouette.',
+    description: 'A placeholder for a more dramatic celebratory silhouette.',
     variant: 'midnight',
     number: '04',
     image: '/assets/video/prem-reel-02-poster.jpg',
